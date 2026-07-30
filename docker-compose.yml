@@ -1,0 +1,80 @@
+services:
+  erp-database:
+    image: mysql:8.0
+    container_name: erp_mysql_container
+    environment:
+      - MYSQL_ROOT_PASSWORD=clave_maestra_root_123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Inyecta el script de inicialización automática en Docker
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pclave_maestra_root_123"]
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - erp-network
+
+  auth-service:
+    build:
+      context: ./microservices/auth-service
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3002
+      - JWT_SECRET=clave_secreta_super_segura_erp
+      - DB_HOST=erp-database
+      - DB_USER=root
+      - DB_PASSWORD=clave_maestra_root_123
+      - DB_NAME=erp_auth
+    ports:
+      - "3002:3002"
+    networks:
+      - erp-network
+    depends_on:
+      erp-database:
+        condition: service_healthy
+
+  clientes-service:
+    build:
+      context: ./microservices/clientes-service
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3001
+      - JWT_SECRET=clave_secreta_super_segura_erp
+      - DB_HOST=erp-database
+      - DB_USER=root
+      - DB_PASSWORD=clave_maestra_root_123
+      - DB_NAME=erp_clientes
+    ports:
+      - "3001:3001"
+    networks:
+      - erp-network
+    depends_on:
+      erp-database:
+        condition: service_healthy
+
+  api-gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    environment:
+      - PORT=3000
+      - AUTH_SERVICE_URL=http://auth-service:3002
+      - CLIENTES_SERVICE_URL=http://clientes-service:3001
+    ports:
+      - "3000:3000"
+    networks:
+      - erp-network
+    depends_on:
+      - auth-service
+      - clientes-service
+
+volumes:
+  mysql_data:
+
+networks:
+  erp-network:
+    driver: bridge
