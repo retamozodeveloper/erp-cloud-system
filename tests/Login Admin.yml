@@ -11,7 +11,7 @@ http:
     data: |-
       {
         "email": "admin@erp.com",
-        "password": "admin123"
+        "password": "{{DB_ADMIN_PASSWORD}}"
       }
   auth: inherit
 
