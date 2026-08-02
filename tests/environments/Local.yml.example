@@ -1,5 +1,5 @@
 # PLANTILLA DE GUÍA PARA EL ENTORNO LOCAL DEL ERP
-# Copia este archivo, renombralo a 'Local.yml' y coloca tus credenciales reales.
+# Copia este archivo, renombralo a 'Local.yml' y coloca tus credenciales reales EN LOS CAMPOS LLAMADOS VALUE.
 name: Local
 variables:
   - name: token
