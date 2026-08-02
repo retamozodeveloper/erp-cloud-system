@@ -10,7 +10,7 @@ const registrarClienteAPI = async (req, res) => {
         const usuarioOperador = req.user; 
         console.log(`Cliente creado por el usuario: ${usuarioOperador.email}`);
 
-        const resultado = await casoDeUsoCrear.executar(req.body);
+        const resultado = await casoDeUsoCrear.ejecutar(req.body);
         res.status(201).json({ status: "success", data: resultado });
     } catch (error) {
         res.status(400).json({ status: "error", message: error.message });

@@ -1,0 +1,24 @@
+info:
+  name: Crear Cliente
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:3000/api/v1/clientes
+  body:
+    type: json
+    data: |
+      {
+        "nombre": "Corporación Logística del Norte S.A.",
+        "ruc": "20887766551"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJhZG1pbkBlcnAuY29tIiwicm9sIjoiYWRtaW4iLCJpYXQiOjE3ODU2NTAzMzQsImV4cCI6MTc4NTY1NzUzNH0.GXOvLCPjVPquB7npmqhjO096mcUHKOOrYADJLELvCN4
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
