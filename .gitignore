@@ -19,7 +19,8 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Ignorar entornos secretos y locales en el nuevo formato YAML de Bruno
-tests/environments/
-**/environments/*.yml
-*.yml.env
+# Bloquear la carpeta de entornos reales de Bruno
+tests/environments/*
+
+# EXCEPCIÓN: Permitir explícitamente subir la plantilla de guía
+!tests/environments/Local.yml.example
