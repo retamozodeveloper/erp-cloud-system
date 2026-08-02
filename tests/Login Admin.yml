@@ -15,6 +15,15 @@ http:
       }
   auth: inherit
 
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Si la petición fue exitosa, guarda el token recibido en la variable 'token'
+        if (res.status === 200) {
+          bru.setEnvVar("token", res.body.data.token);
+        }
+
 settings:
   encodeUrl: true
   timeout: 0

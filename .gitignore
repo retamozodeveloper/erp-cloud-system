@@ -18,3 +18,8 @@ mysql_data/
 Thumbs.db
 .vscode/
 .idea/
+
+# Ignorar entornos secretos y locales en el nuevo formato YAML de Bruno
+tests/environments/
+**/environments/*.yml
+*.yml.env
